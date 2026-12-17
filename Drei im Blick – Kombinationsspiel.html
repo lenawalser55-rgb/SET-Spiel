@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei im Blick – Kombinationsspiel</title>
+<meta name="description" content="Ein Kombinationsspiel für 1 bis 4 Personen. Finde Sets, trainiere Aufmerksamkeit und visuelle Wahrnehmung.">
+<style>
+:root{--ink:#183437;--muted:#486362;--teal:#125c56;--light:#e7f0e9;--paper:#f5f5ed;--white:#fff;--line:#d4ded7;--good:#187044;--bad:#ab3036;--blue:#205d92}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.45}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #bb720f;outline-offset:3px}button:disabled{cursor:default}button{border-radius:14px;border:2px solid var(--line);background:white;color:var(--ink);font-weight:700;padding:12px 18px;min-height:48px}button:hover:not(:disabled){border-color:var(--teal)}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:not(:disabled){background:#0b4842}button.secondary{background:transparent}button[aria-pressed=true]{border-color:var(--teal);background:#e4f2e9;box-shadow:0 0 0 2px var(--teal)}[hidden]{display:none!important}
+.shell{max-width:1200px;margin:auto;padding:20px 28px 36px}.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{display:flex;align-items:center;gap:5px;width:64px;flex-shrink:0}.mark span{height:17px;width:17px;background:#004dbb;border-radius:50%}.mark span:nth-child(2){background:#c45100;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}.mark span:nth-child(3){background:#007b45;border-radius:3px}.brand h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0;letter-spacing:-1px}.brand p{font-size:14px;font-weight:600;color:var(--muted);margin:4px 0 0}.setup{max-width:760px;margin:22px auto}.intro{text-align:center;margin-bottom:22px}.intro h2{font-size:clamp(29px,4vw,44px);margin:0 0 8px;letter-spacing:-1.2px;line-height:1.15}.intro p{margin:0;color:var(--muted);font-size:19px}.panel{border:1px solid var(--line);background:white;border-radius:24px;padding:clamp(18px,4vw,32px)}.field{margin-bottom:24px}.field h3,.field label{display:block;font-size:21px;font-weight:750;margin:0 0 12px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.choice{min-height:74px;display:grid;place-items:center;gap:0;font-size:26px}.choice span{font-size:14px;color:var(--muted)}.time-input{display:flex;align-items:center;gap:13px}.time-input input{width:110px;text-align:center;font-size:27px;padding:10px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:white;font-weight:750}.start{width:100%;font-size:22px;min-height:64px}.small{font-size:15px;color:var(--muted);margin:10px 0 0}.rules{margin:18px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 18px}summary{font-weight:750;cursor:pointer;font-size:18px}.rules p{margin:12px 0}.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.example{border-radius:13px;background:var(--paper);padding:12px}.example h4{margin:0 0 8px}.sample-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.mini{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}.game-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 15px;min-width:105px;display:flex;flex-direction:column;line-height:1.15}.stat span{font-size:13px;color:var(--muted);font-weight:650}.stat strong{font-variant-numeric:tabular-nums;font-size:24px;margin-top:4px}.score-title{font-size:18px;font-weight:750;margin:4px 0 8px}.scores{display:grid;grid-template-columns:repeat(var(--players),minmax(0,1fr));gap:10px}.score{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 13px;min-height:75px;border:2px solid var(--line);background:white;box-shadow:none}.score:disabled{color:var(--ink);opacity:1}.score.ready{border-color:var(--teal);background:#e4f2e9}.avatar{display:grid;place-items:center;font-weight:800;font-size:21px;width:36px;height:36px;flex-shrink:0;background:var(--light);border-radius:11px;color:var(--ink)}.score .who{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}.score .who b{font-size:17px}.score .who small{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}.score .pts{font-size:31px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.actionbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 12px;min-height:48px}.message{font-size:19px;font-weight:750;margin:0}.message.good{color:var(--good)}.message.bad{color:var(--bad)}.message.info{color:var(--teal)}.counter{flex-shrink:0;font-size:15px;color:var(--muted);font-weight:650;display:flex;align-items:center;gap:9px}.dots{display:flex;gap:5px}.dots i{display:block;width:13px;height:13px;border:2px solid #7b9b95;border-radius:50%;background:white}.dots i.on{background:var(--teal);border-color:var(--teal)}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{position:relative;display:grid;place-items:center;aspect-ratio:2.05;background:white;border:2px solid #c9d6d0;border-radius:16px;padding:4px;box-shadow:0 2px 0 #dce3da;transition:background .15s,border-color .15s,box-shadow .15s;min-width:0}.card canvas{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}.card.selected{background:#e9f3ef;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal)}.card.selected:after,.card.good:after,.card.bad:after{content:"✓";position:absolute;right:7px;top:6px;display:grid;place-items:center;background:var(--teal);color:white;border-radius:50%;width:22px;height:22px;font-size:14px;line-height:1}.card.good{background:#e0f5e7;border-color:var(--good);box-shadow:0 0 0 3px var(--good)}.card.good:after{background:var(--good)}.card.bad{background:#ffebec;border-color:var(--bad);box-shadow:0 0 0 3px var(--bad)}.card.bad:after{background:var(--bad);content:"×"}.card:disabled{opacity:1}.game-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:var(--muted);font-size:14px}.game-foot button{font-size:15px;min-height:43px;padding:8px 14px}.result{max-width:700px;text-align:center;margin:38px auto}.result h2{font-size:clamp(32px,5vw,46px);margin:6px 0 10px;line-height:1.15}.result p{font-size:19px;color:var(--muted)}.result-scores{display:grid;gap:8px;margin:22px 0}.result-row{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:15px}.result-row.winner{background:#e4f2e9;border-color:var(--teal)}.result-row b{flex:1;font-size:20px}.result-row strong{font-size:24px}.end-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.end-buttons button{font-size:18px}.notice{min-height:1em}.urgent{color:var(--bad)!important}dialog{border:1px solid var(--line);border-radius:20px;padding:24px;max-width:540px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 12px 80px #0003}dialog::backdrop{background:#18343775}dialog h2{margin-top:0}dialog .end-buttons{margin-top:18px}
+@media(max-width:800px){.shell{padding:16px 16px 24px}.mast{margin-bottom:16px}.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.score{padding:8px;gap:6px}.score .who b{font-size:15px}.score .who small{font-size:11px}.score .pts{font-size:25px}.avatar{width:30px;height:30px;font-size:17px}.game-head{margin-bottom:10px}}
+@media(max-width:520px){.shell{padding:12px}.brand p{display:none}.mark{width:51px;gap:4px}.mark span{width:14px;height:14px}.mast button{font-size:14px;padding:6px 10px;min-height:42px}.board{gap:7px}.card{aspect-ratio:1.43;border-radius:11px;padding:1px}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}.message{font-size:16px}.actionbar{gap:5px}.counter{font-size:12px;gap:4px}.dots{gap:3px}.dots i{width:10px;height:10px}.choices{gap:6px}.choice{padding:6px;min-height:65px}.choice span{font-size:12px}.rule-grid{grid-template-columns:1fr}.game-foot{flex-wrap:wrap}.end-buttons{grid-template-columns:1fr}.stat{padding:7px 10px;min-width:86px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tips have a green outline; regular selection stays teal. */
+.card.hinted{background:#e4f6e9;border-color:#16803d;box-shadow:0 0 0 3px #16803d}
+.card.hinted:after{content:"✓";position:absolute;right:7px;top:6px;display:grid;place-items:center;background:#16803d;color:white;border-radius:50%;width:22px;height:22px;font-size:14px}
+.hintbutton{background:#e8f3e9;border-color:#2d7046;color:#185b35;font-size:17px;white-space:nowrap}
+.hintbutton:disabled{opacity:.55}
+.actions{display:flex;align-items:center;gap:10px}
+@media(max-width:520px){.actionbar{flex-wrap:wrap}.actions{gap:8px}.hintbutton{font-size:15px;min-height:42px;padding:8px 14px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="mast">
+<div class="brand"><div class="mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Drei im Blick</h1><p>Schauen · Kombinieren · Finden</p></div></div>
+<button id="help" type="button" class="secondary" hidden>Spielregeln</button>
+</header>
+<section id="setup" class="setup">
+<div class="intro"><h2>Bereit für drei?</h2><p>Findet drei Karten, die zusammenpassen.</p></div>
+<div class="panel">
+<div class="field"><h3>Wie viele spielen?</h3><div id="choices" class="choices" role="group" aria-label="Anzahl Spielende">
+<button type="button" class="choice" data-n="1" aria-pressed="true">1<span>Alleine</span></button>
+<button type="button" class="choice" data-n="2" aria-pressed="false">2<span>Zu zweit</span></button>
+<button type="button" class="choice" data-n="3" aria-pressed="false">3<span>Zu dritt</span></button>
+<button type="button" class="choice" data-n="4" aria-pressed="false">4<span>Zu viert</span></button>
+</div></div>
+<div class="field" id="timeField"><label for="minutes">Wie lange möchtest du spielen?</label><div class="time-input"><input id="minutes" type="number" required value="5" min="1" max="60" step="1" inputmode="numeric"><b>Minuten</b></div><p class="small">Finde so viele Sets wie möglich, bevor die Zeit abläuft.</p></div>
+<div class="field" id="multiInfo" hidden><p class="small">Spielt, bis mit den übrigen Karten kein Set mehr möglich ist. Wer am meisten Sets findet, gewinnt.</p></div>
+<button type="button" class="primary start" id="start">Spiel starten</button>
+</div>
+<details class="rules" open><summary>So funktioniert ein Set</summary><div id="setupRules"></div></details>
+</section>
+<section id="game" hidden>
+<div class="game-head"><div class="stats">
+<div class="stat"><span>Noch im Stapel</span><strong id="deckCount">69</strong></div>
+<div class="stat"><span>Gefundene Sets</span><strong id="total">0</strong></div>
+<div class="stat" id="timerBox"><span>Verbleibende Zeit</span><strong id="clock">05:00</strong></div>
+</div><button id="end" type="button" class="secondary">Spiel beenden</button></div>
+<div class="score-title" id="scoreTitle">Punktekonten</div><div class="scores" id="scores"></div>
+<div class="actionbar"><p id="message" class="message" role="status" aria-live="polite">Wähle drei Karten aus.</p><div class="actions"><button type="button" id="hint" class="hintbutton">Tipp</button><div class="counter"><span id="selectionCount">0 von 3</span><span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div>
+<div id="board" class="board" role="group" aria-label="Offene Spielkarten"></div>
+<div class="game-foot"><span id="boardNote">Ein Set = 1 Punkt</span><button type="button" id="clear" class="secondary" disabled>Auswahl löschen</button></div>
+</section>
+<section id="result" class="result panel" hidden>
+<div class="mark" style="margin:auto" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="resultTitle" tabindex="-1">Spiel beendet!</h2><p id="resultDesc"></p><div class="result-scores" id="resultScores"></div>
+<div class="end-buttons"><button class="secondary" id="back">Einstellungen</button><button class="primary" id="again">Noch eine Runde</button></div>
+</section>
+</main>
+<dialog id="rulesDialog"><h2>Spielregeln</h2><div id="dialogRules"></div><button class="primary" id="closeHelp" style="width:100%">Weiterspielen</button></dialog>
+<dialog id="endDialog"><h2>Spiel wirklich beenden?</h2><p>Der aktuelle Punktestand wird als Ergebnis angezeigt.</p><div class="end-buttons"><button id="cancelEnd" class="secondary">Weiterspielen</button><button id="confirmEnd" class="primary">Beenden</button></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+// Kartenmerkmale: Die Reihenfolge der drei Werte pro Merkmal entspricht den Indizes 0, 1 und 2.
+// Bei neuen Formen muss auch die Zeichenfunktion draw() angepasst werden.
+const shapeNames=["Kreis","Dreieck","Quadrat"],colorNames=["Blau","Orange","Grün"],fillNames=["Ausgemalt","Gepunktet","Leer"];
+// Kartenfarben (CSS-Hexwerte), in derselben Reihenfolge wie colorNames.
+const colors=["#004dbb","#c45100","#007b45"];
+const state={players:1,deck:[],board:[],selected:[],hinted:[],scores:[],active:false,locked:false,phase:"",time:0,deadline:0,tick:null,feedback:null};
+let choice=1;
+function draw(canvas,card){
+  canvas.width=600;canvas.height=252;
+  const ctx=canvas.getContext("2d"),[shape,color,fill,count]=card.a,n=count+1;
+  const col=colors[color],r=65,spacing=165;
+  function path(x,y){ctx.beginPath();
+    if(shape===0){ctx.arc(x,y,r,0,Math.PI*2)}
+    if(shape===1){ctx.moveTo(x,y-r-3);ctx.lineTo(x+r*.95,y+r*.77);ctx.lineTo(x-r*.95,y+r*.77);ctx.closePath()}
+    if(shape===2){ctx.rect(x-r*.84,y-r*.84,r*1.68,r*1.68)}
+  }
+  for(let i=0;i<n;i++){
+    const x=300+(i-(n-1)/2)*spacing,y=126;ctx.save();path(x,y);
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=12;ctx.lineJoin="round";
+    if(fill===0){ctx.fill()}
+    if(fill===1){ctx.save();ctx.clip();for(let dy=-80;dy<=80;dy+=25){for(let dx=-80;dx<=80;dx+=25){ctx.beginPath();ctx.arc(x+dx,y+dy,6.5,0,Math.PI*2);ctx.fill()}}ctx.restore()}
+    path(x,y);ctx.stroke();ctx.restore();
+  }
+}
+function label(card){const a=card.a;return (a[3]+1)+" · "+shapeNames[a[0]]+" · "+colorNames[a[1]]+" · "+fillNames[a[2]]}
+function buildRules(target){
+ const p=document.createElement("p");p.innerHTML="Bei jedem Merkmal müssen die drei Karten <strong>alle gleich</strong> oder <strong>alle verschieden</strong> sein: Form, Farbe, Füllung und Anzahl.";target.append(p);
+ const examples=document.createElement("div");examples.className="rule-grid";
+ const sets=[{title:"✓ Das ist ein Set",desc:"Drei verschiedene Formen – alles andere gleich.",cards:[[0,0,0,0],[1,0,0,0],[2,0,0,0]]},{title:"× Das ist kein Set",desc:"Zwei Kreise und ein Dreieck: nicht alle gleich oder verschieden.",cards:[[0,0,0,0],[0,0,0,1],[1,0,0,2]]}];
+ for(const e of sets){const box=document.createElement("div");box.className="example";const h=document.createElement("h4");h.textContent=e.title;h.style.color=e.title.startsWith("✓")?"#187044":"#ab3036";box.append(h);const row=document.createElement("div");row.className="sample-row";for(const a of e.cards){const c=document.createElement("canvas");c.className="mini";c.setAttribute("role","img");c.setAttribute("aria-label",label({a}));draw(c,{a});row.append(c)}box.append(row);const d=document.createElement("p");d.className="small";d.textContent=e.desc;box.append(d);examples.append(box)}
+ target.append(examples);
+ const steps=document.createElement("p");steps.textContent="Tippe drei Karten an und danach auf dein Punktekonto. Richtig? Du erhältst einen Punkt. Falsch? Die Karten bleiben liegen. Das Spiel sorgt immer dafür, dass ein Set auf dem Feld liegt, solange eines möglich ist. Brauchst du Hilfe? Tippe auf «Tipp». Zwei passende Karten werden grün umrandet und ausgewählt. Finde die dritte Karte!";target.append(steps);
+}
+buildRules($("setupRules"));buildRules($("dialogRules"));
+function makeDeck(){let cards=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++)for(let d=0;d<3;d++)cards.push({id:cards.length,a:[a,b,c,d]});for(let i=cards.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}return cards}
+function isSet(cards){return cards.length===3&&cards.every(Boolean)&&[0,1,2,3].every(k=>(cards[0].a[k]+cards[1].a[k]+cards[2].a[k])%3===0)}
+function findSet(cards=state.board){
+ for(let i=0;i<cards.length-2;i++)for(let j=i+1;j<cards.length-1;j++)for(let k=j+1;k<cards.length;k++){
+  const trio=[cards[i],cards[j],cards[k]];if(isSet(trio))return trio;
+ }
+ return null;
+}
+function hasSet(){return Boolean(findSet())}
+function gameName(i){return state.players===1?"Dein Konto":"Konto "+(i+1)}
+function getPositions(){return state.board.map(c=>c.id)}
+function announce(message,type=""){const el=$("message");el.textContent=message;el.className="message "+type}
+function renderBoard(){
+ const b=$("board");b.replaceChildren();
+ for(const c of state.board){const btn=document.createElement("button");btn.className="card";btn.type="button";btn.dataset.id=c.id;btn.setAttribute("aria-label",label(c));const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");draw(canvas,c);btn.append(canvas);btn.addEventListener("click",()=>select(c.id));b.append(btn)}
+ refresh();
+}
+function refresh(){
+ $("deckCount").textContent=state.deck.length;$("total").textContent=state.scores.reduce((a,b)=>a+b,0);
+ $("boardNote").textContent=state.board.length+" offene Karten · 1 Punkt pro Set";
+ $("selectionCount").textContent=state.selected.length+" von 3";
+ Array.from($("dots").children).forEach((d,i)=>d.classList.toggle("on",i<state.selected.length));
+ for(const btn of $("board").children){const chosen=state.selected.includes(+btn.dataset.id);btn.setAttribute("aria-pressed",String(chosen));btn.classList.toggle("selected",chosen&&!state.phase);btn.classList.toggle("hinted",state.hinted.includes(+btn.dataset.id)&&!state.phase);btn.classList.toggle("good",chosen&&state.phase==="good");btn.classList.toggle("bad",chosen&&state.phase==="bad");btn.disabled=state.locked||!state.active}
+ $("clear").disabled=!state.selected.length||state.locked;
+ $("hint").disabled=!state.active||state.locked;
+ const ready=state.active&&!state.locked&&state.selected.length===3;
+ for(const btn of $("scores").children){const i=+btn.dataset.i;btn.disabled=!ready;btn.classList.toggle("ready",ready);btn.querySelector(".pts").textContent=state.scores[i];btn.querySelector("small").textContent=ready?"Set prüfen":"Punkte";btn.setAttribute("aria-label",gameName(i)+", "+state.scores[i]+" Punkte"+(ready?", Set prüfen und verbuchen":""))}
+}
+function renderScores(){const s=$("scores");s.style.setProperty("--players",state.players);s.replaceChildren();for(let i=0;i<state.players;i++){const btn=document.createElement("button");btn.type="button";btn.className="score";btn.dataset.i=i;btn.innerHTML='<span class="avatar" aria-hidden="true">'+(i+1)+'</span><span class="who"><b>'+gameName(i)+'</b><small>Punkte</small></span><strong class="pts">0</strong>';btn.addEventListener("click",()=>claim(i));s.append(btn)}}
+function select(id){if(!state.active||state.locked)return;if(state.players===1&&remaining()<=0){finish("Zeit abgelaufen!");return}if(state.selected.includes(id)){state.selected=state.selected.filter(x=>x!==id);state.hinted=state.hinted.filter(x=>x!==id)}else if(state.selected.length<3)state.selected.push(id);else{announce("Wähle zuerst eine Karte ab oder prüfe dein Set.","info");return}announce(state.selected.length===3?"Tippe auf dein Konto, um das Set zu prüfen.":state.hinted.length===2?"Finde die dritte passende Karte.":"Wähle drei Karten aus.");refresh()}
+function clearSelection(){if(!state.active||state.locked)return;state.selected=[];state.hinted=[];announce("Wähle drei Karten aus.");refresh()}
+function showHint(){
+ if(!state.active||state.locked)return;
+ if(state.players===1&&remaining()<=0){finish("Zeit abgelaufen!");return}
+ // Reuse the same pair until the next set attempt; never reveal all three with repeated tips.
+ let pair=state.hintPair;
+ if(!pair||!pair.every(id=>state.board.some(c=>c.id===id))){
+  const trio=findSet();if(!trio)return;
+  const shuffled=trio.slice();for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+  pair=shuffled.slice(0,2).map(c=>c.id);state.hintPair=pair;
+ }
+ state.hinted=pair.slice();state.selected=pair.slice();
+ announce("Tipp: Finde die dritte passende Karte.","info");refresh();
+}
+function addUntilPlayable(){
+ if(hasSet())return {finished:false,changed:false};
+ // The board stays at 12 (or fewer near the end). Look through every unclaimed card.
+ const trio=findSet([...state.board,...state.deck]);
+ if(!trio)return {finished:true,changed:false};
+ const keep=new Set(trio.map(c=>c.id));
+ const onBoard=new Set(state.board.map(c=>c.id));
+ const missing=trio.filter(c=>!onBoard.has(c.id));
+ // Swap in the missing cards and return the displaced ones to the shuffled deck.
+ const fromDeck=new Set(missing.map(c=>c.id));
+ state.deck=state.deck.filter(c=>!fromDeck.has(c.id));
+ for(const card of missing){
+  const index=state.board.findIndex(c=>!keep.has(c.id));
+  const replaced=state.board[index];state.board[index]=card;state.deck.push(replaced);
+ }
+ for(let i=state.deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.deck[i],state.deck[j]]=[state.deck[j],state.deck[i]]}
+ return {finished:false,changed:true};
+}
+function claim(i){
+ if(!state.active||state.locked||state.selected.length!==3)return;
+ if(state.players===1&&remaining()<=0){finish("Zeit abgelaufen!");return}
+ const found=state.selected.map(id=>state.board.find(c=>c.id===id)),ok=isSet(found);
+ state.locked=true;state.phase=ok?"good":"bad";
+ if(ok)state.scores[i]++;
+ announce(ok?"Richtig! +1 Punkt.":"Noch kein Set. Versuch es noch einmal.",ok?"good":"bad");refresh();
+ const chosen=new Set(state.selected);
+ state.feedback=setTimeout(()=>{
+  if(!state.active)return;
+  state.selected=[];state.hinted=[];state.phase="";state.locked=false;
+  if(ok){
+   state.hintPair=null;
+   // Replace the selected cards in place as long as the table has twelve or fewer cards.
+   if(state.board.length<=12&&state.deck.length>=3){state.board=state.board.map(c=>chosen.has(c.id)?state.deck.pop():c)}
+   else{state.board=state.board.filter(c=>!chosen.has(c.id));while(state.board.length<12&&state.deck.length)state.board.push(state.deck.pop())}
+   const next=addUntilPlayable();
+   if(next.finished){finish("Keine Sets mehr möglich!");return}
+   announce("Gut gemacht! Finde das nächste Set.","info");renderBoard();
+  }else{announce("Wähle drei Karten aus.");refresh()}
+ },ok?700:950);
+}
+function remaining(){return Math.max(0,Math.ceil((state.deadline-Date.now())/1000))}
+function updateClock(){if(!state.active||state.players!==1)return;const t=remaining();$("clock").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");$("clock").classList.toggle("urgent",t<=15);if(t<=0)finish("Zeit abgelaufen!")}
+function stopTimers(){clearInterval(state.tick);clearTimeout(state.feedback);state.tick=null;state.feedback=null}
+function closeDialogs(){for(const id of ["rulesDialog","endDialog"])if($(id).open)$(id).close()}
+function start(){
+ let time=Number($("minutes").value);
+ if(choice===1&&(!Number.isInteger(time)||time<1||time>60)){$("minutes").reportValidity();$("minutes").focus();return}
+ stopTimers();closeDialogs();state.players=choice;state.time=time;state.deck=makeDeck();state.board=state.deck.splice(-12);state.selected=[];state.hinted=[];state.hintPair=null;state.scores=Array(choice).fill(0);state.active=true;state.locked=false;state.phase="";state.deadline=Date.now()+time*60000;
+ $("setup").hidden=true;$("result").hidden=true;$("game").hidden=false;$("help").hidden=false;$("timerBox").hidden=choice!==1;
+ renderScores();const next=addUntilPlayable();if(next.finished){finish("Keine Sets mehr möglich!");return}renderBoard();announce("Wähle drei Karten aus.");if(choice===1){updateClock();state.tick=setInterval(updateClock,200)}
+ window.scrollTo(0,0);
+}
+function finish(reason){
+ if(!state.active)return;state.active=false;stopTimers();closeDialogs();$("game").hidden=true;$("result").hidden=false;$("help").hidden=true;
+ const max=Math.max(...state.scores),winners=state.scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+ $("resultTitle").textContent=state.players===1?"Gut gemacht!":winners.length===1?gameName(winners[0])+" gewinnt!":"Gleichstand!";
+ $("resultDesc").textContent=reason+(state.players===1?" Du hast "+max+(max===1?" Set":" Sets")+" gefunden.":winners.length>1?" "+winners.map(gameName).join(" und ")+" haben die meisten Punkte.":"");
+ const list=$("resultScores");list.replaceChildren();state.scores.map((pts,i)=>({pts,i})).sort((a,b)=>b.pts-a.pts||a.i-b.i).forEach(({pts,i})=>{const row=document.createElement("div");row.className="result-row"+(winners.includes(i)&&state.players>1?" winner":"");const name=document.createElement("b");name.textContent=gameName(i)+(winners.includes(i)&&state.players>1?" · 1. Rang":"");const value=document.createElement("strong");value.textContent=pts+" "+(pts===1?"Punkt":"Punkte");row.append(name,value);list.append(row)});
+ window.scrollTo(0,0);$("resultTitle").focus();
+}
+$("choices").addEventListener("click",e=>{const btn=e.target.closest("button");if(!btn)return;choice=+btn.dataset.n;for(const el of $("choices").children)el.setAttribute("aria-pressed",String(el===btn));$("timeField").hidden=choice!==1;$("multiInfo").hidden=choice===1});
+$("start").onclick=start;$("again").onclick=start;$("clear").onclick=clearSelection;$("hint").onclick=showHint;
+$("back").onclick=()=>{$("result").hidden=true;$("setup").hidden=false;window.scrollTo(0,0);$("start").focus()};
+$("end").onclick=()=>{if(state.active)$("endDialog").showModal()};$("cancelEnd").onclick=()=>$("endDialog").close();$("confirmEnd").onclick=()=>finish("Spiel beendet.");
+$("help").onclick=()=>$("rulesDialog").showModal();$("closeHelp").onclick=()=>$("rulesDialog").close();
+</script>
+</body>
+</html>
